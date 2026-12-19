@@ -43,11 +43,6 @@
   // contact.html?travaux=... coche la bonne case
   const cle = new URLSearchParams(location.search).get('travaux');
   document.querySelectorAll('[data-cle]').forEach(c => { if (c.dataset.cle === cle) c.checked = true; });
-  document.querySelectorAll('header details').forEach(d => {
-    d.addEventListener('keydown', e => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
-    d.addEventListener('focusout', e => { if (e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
-    document.addEventListener('click', e => { if (!d.contains(e.target)) d.open = false; });
-  });
   // Réalisations : rangées sous le titre de leur prestation sur la page Réalisations, trois au plus sur chaque prestation
   const zones = [...document.querySelectorAll('[data-realisations]')];
   if (zones.length && window.Realisations) Realisations.liste().then(tout => zones.forEach(z => {

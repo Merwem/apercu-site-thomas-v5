@@ -257,19 +257,14 @@ footer>.large>div:first-child .marque{position:absolute;width:1px;height:1px;ove
 
 /* ---------- menu plein écran, sur téléphone et tablette */
 @media(min-width:20.01em) and (max-width:68em){
- html:has(.tiroir[open]){overflow:hidden}
- .tiroir nav{position:fixed;inset:5.2rem 0 auto;width:auto;height:calc(100dvh - 5.2rem);max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--brique);color:#fff;overflow:hidden auto;overscroll-behavior:contain}
+ html.menu-ouvert{overflow:hidden}
+ .tiroir nav{position:fixed;inset:var(--haut,5.2rem) 0 auto;width:auto;height:calc(100dvh - var(--haut,5.2rem));max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--brique);color:#fff;overflow:hidden auto;overscroll-behavior:contain}
  .tiroir nav ul{min-height:100%;display:flex;flex-direction:column;padding-top:.6rem}
  .tiroir nav a{min-height:0;padding:clamp(.5rem,1.25dvh,.85rem) clamp(1.15rem,4.5vw,4rem);font-size:clamp(1.35rem,3.5dvh,2rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;border:0}
  .tiroir nav [aria-current]{color:var(--rose)}.tiroir nav :focus-visible{outline-color:#fff;outline-offset:-4px}
  .tiroir .vite{margin-top:auto;background:var(--brun)}.tiroir nav .vite a{justify-content:center;min-height:4.2rem;font-size:1.1rem;letter-spacing:0}
  .tiroir .vite a+a{border-left:1px solid rgb(255 255 255/.3)}
- .anime .tiroir[open] nav{animation:descend .5s cubic-bezier(.25,.75,.15,1)}
- .anime .tiroir[open] li{animation:monte .5s cubic-bezier(.2,.75,.2,1) calc(.12s + var(--i,0)*.04s) backwards}
- @keyframes descend{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
- @keyframes monte{from{opacity:0;transform:translateY(1.4rem)}}
 }
-@media(min-width:20.01em) and (max-width:50em){.tiroir nav{inset:4.2rem 0 auto;height:calc(100dvh - 4.2rem)}}
 
 @media(max-width:50em){
  .valeurs ul{display:block}.valeurs li{grid-template-columns:auto minmax(0,1fr);gap:.35rem 1rem;padding-block:1.15rem}.valeurs .ico{width:2.9rem;height:2.9rem;padding:.7rem;margin:0;grid-row:auto}.valeurs h3{font-size:clamp(1.9rem,10.2vw,3.6rem)}.valeurs p{grid-column:1/-1;font-size:1.08rem}
@@ -280,5 +275,23 @@ footer>.large>div:first-child .marque{position:absolute;width:1px;height:1px;ove
  .enseigne{white-space:normal;font-size:17.4vw;line-height:.94;padding-bottom:.08em}
 }
 @media(max-width:20em){main h2,.contact h2,.faq h2,.recit-thomas h2,.zone h2{font-size:1.7rem}.valeurs h3{font-size:1.6rem}.valeurs li{grid-template-columns:minmax(0,1fr)}.etapes{--l:2.8rem;padding-left:3.6rem}.etapes b{font-size:1.6rem;left:-3.6rem}.sombre dt{font-size:1.3rem}}
-@media(min-width:20.01em) and (max-width:30em){.tiroir[open] summary{padding-inline:.62rem}}
+/* ouverture et fermeture : « deplie » est l'état voulu, la transition fait le reste dans les deux sens */
+@media(max-width:50em){.tiroir{--haut:4.2rem}}
+header summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tiroir.pret summary{gap:.45rem;padding-inline:.7rem;transition:background .25s,color .25s}
+.tiroir.pret[open]:not(.deplie) summary{background:none;color:var(--brun)}
+.barres{position:relative;flex:none;width:1.1rem;height:1.1rem}
+.barres::before,.barres::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;border-radius:1px;background:currentColor;transform:translateY(-.26rem);transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.barres::after{transform:translateY(.26rem)}
+.deplie .barres::before{transform:rotate(45deg)}.deplie .barres::after{transform:rotate(-45deg)}
+header .pret>:not(summary){opacity:0;pointer-events:none;transition:opacity .15s linear!important}
+header .pret.deplie>:not(summary){opacity:1;pointer-events:auto}
+.anime .tiroir.pret>nav{opacity:1;clip-path:inset(0 0 100%);transition:clip-path .42s cubic-bezier(.45,.05,.15,1)!important}
+.anime .tiroir.pret.deplie>nav{clip-path:inset(0)}
+.anime .tiroir.pret li{opacity:0;transform:translateY(-1.1rem);transition:opacity .2s,transform .42s cubic-bezier(.45,.05,.15,1)}
+.anime .tiroir.pret.deplie li{opacity:1;transform:none;transition:opacity .32s calc(.08s + var(--i,0)*.025s),transform .42s cubic-bezier(.2,.75,.2,1) calc(.06s + var(--i,0)*.025s)}
+.anime .deroule.pret>ul{clip-path:inset(0 -3rem 100%);transform:translateY(-.5rem);transition:opacity .2s,clip-path .22s cubic-bezier(.3,.7,.2,1),transform .22s cubic-bezier(.3,.7,.2,1)!important}
+.anime .deroule.pret.deplie>ul{clip-path:inset(0 -3rem -3rem);transform:none}
+.deroule.pret[open]:not(.deplie) .ico{transform:none}
+@media(min-width:20.01em) and (max-width:26em){.tete>.large{gap:.55rem}.tete .marque{font-size:1.12rem}.tete .marque span{font-size:.85rem}.tiroir.pret summary{padding-inline:.55rem;gap:.35rem}}
 @media print{.anime .enseigne .mot span{transform:none}}
