@@ -1,0 +1,284 @@
+/* Version 5 : par-dessus styles.css. Sans JavaScript ou si le visiteur refuse les animations, tout est visible et immobile. */
+
+/* ---------- arrivée : le mur */
+.scene{position:sticky;z-index:0;top:var(--colle,5.2rem);padding:0;background:var(--brun)}
+.mur{position:relative;display:grid;min-height:max(calc(100svh - 5.3rem),calc(46vw + 13rem));overflow:hidden;background:#b97a59;transform-origin:50% 0;isolation:isolate}
+.peint,.peint img{position:absolute;inset:0;width:100%;height:100%}.peint img{object-fit:cover;object-position:50% 100%}
+.mots{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.4rem clamp(2rem,5vw,5rem);align-items:end;align-self:start;padding-top:clamp(1.8rem,5svh,3.4rem);color:var(--brun)}
+.scene h1{font-size:clamp(2.35rem,4.7vw,4.2rem)}.scene h1 span{font-weight:800}.scene h1 .l2{font-weight:400}.scene h1 .activites{color:var(--brun);font-weight:700}
+.mots p{font-size:1.2rem;line-height:1.45}
+.mots .actions{position:relative;z-index:3}
+.mots p{font-weight:600}
+.mots .btn{background:var(--brique);border-color:var(--brique);color:#fff}.mots .btn:hover{background:var(--brique2);border-color:var(--brique2)}
+.mots .btn.vide{background:#fff;border-color:#fff;color:var(--brun)}.mots .btn.vide:hover{background:var(--sable);border-color:var(--sable);color:var(--brun)}
+.scene :focus-visible{outline-color:#fff;outline-offset:4px;box-shadow:0 0 0 4px var(--brun)}
+.brut{display:none;position:absolute;inset:0;z-index:2;pointer-events:none}
+.brut canvas{position:absolute;inset:0;width:100%;height:100%}
+.peindre .brut{display:block;background:#8f8478 url(assets/mur-2000-brut.webp) 50% 100%/cover}
+.peindre .brut.toile{background:none}
+.rouleau{position:absolute;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 10px 10px rgb(20 5 8/.45))}
+.rouleau[hidden]{display:none}
+.voile{position:absolute;inset:0;z-index:5;background:var(--brun);opacity:0;pointer-events:none}
+.anime .mur,.anime .voile{will-change:transform,opacity}
+
+/* ---------- la suite glisse par-dessus, comme une feuille */
+:where(.feuille>*){background:#fff}
+.feuille{position:relative;z-index:1;margin-top:-1.5rem;background:var(--brun);border-radius:1.5rem 1.5rem 0 0;box-shadow:0 -18px 50px -12px rgb(20 5 8/.55)}
+.feuille>.sombre:first-of-type{border-radius:inherit;padding-top:clamp(3.2rem,7vw,6rem)}
+.feuille .direct{bottom:auto;top:0;transform:translateY(calc(-100% - 1.8rem));z-index:2;border-radius:3px;box-shadow:0 18px 40px -16px rgb(20 5 8/.6)}
+
+/* ---------- prestations à faire glisser */
+.carrousel{margin-inline:calc(50% - 50vw)}
+.carrousel .cartes{--carte:min(76vw,21.5rem);display:flex;gap:clamp(.9rem,2vw,1.6rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:1.6rem max(clamp(1.15rem,4.5vw,4rem),(100vw - 77rem)/2) 2.2rem}
+.carrousel .cartes::-webkit-scrollbar{display:none}
+.carrousel .cartes li{flex:0 0 var(--carte);scroll-snap-align:center;border-radius:.9rem;min-height:27rem}
+.anime .carrousel .cartes li{transform:perspective(900px) rotateY(calc(var(--d,0)*-12deg)) scale(calc(1 - var(--a,0)*.06));box-shadow:0 24px 40px -22px rgb(0 0 0/.7);will-change:transform}
+.carrousel .cartes img{aspect-ratio:5/4}
+.fleches{display:flex;align-items:center;gap:.8rem;width:min(100% - 2*clamp(1.15rem,4.5vw,4rem),77rem);margin-inline:auto}
+.fleches button{width:3.2rem;height:3.2rem;border-radius:50%;border:1.5px solid rgb(255 255 255/.55);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.fleches button:hover{background:#fff;color:var(--brun)}.fleches button[aria-disabled=true]{opacity:.35;cursor:default;background:none;color:#fff}
+.fleches svg{width:1.4rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.jauge{flex:1;height:2px;margin-left:.6rem;background:rgb(255 255 255/.25);overflow:hidden}.jauge i{display:block;height:100%;width:34%;background:var(--rose);transform:translateX(calc(var(--part,0)*194%))}
+
+/* ---------- titres soulignés au pinceau, dessinés à l'arrivée */
+.coup{display:block;width:min(11rem,55%);height:.95rem;margin-top:.65rem;color:var(--rose);overflow:visible}
+.valeurs .coup,.sombre .coup{color:#b8506a}.valeurs .coup{color:var(--rose)}
+.anime .coup{transform:scaleX(0);transform-origin:0 50%;transition:transform .8s cubic-bezier(.5,.1,.2,1) .25s}
+.anime .vu>.coup{transform:none}
+
+/* ---------- apparitions */
+.anime .ap{opacity:0;translate:0 1.5rem;transition:opacity .6s ease-out var(--r,0s),translate .75s cubic-bezier(.2,.75,.2,1) var(--r,0s)}
+.anime .ap.vu{opacity:1;translate:0}
+
+/* ---------- la photo touchée devient l'image de la page */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.tete{view-transition-name:tete}
+.ouvre .deux>img{view-transition-name:photo}
+::view-transition-group(photo){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.1,.1,1)}
+::view-transition-old(photo),::view-transition-new(photo){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+@media(max-width:68em){
+ .mots{align-items:start}
+}
+@media(max-width:50em){
+ .scene{top:var(--colle,4.2rem)}
+ .mur{min-height:max(calc(100svh - 8.6rem),calc(100vw + 17rem))}
+ .mots{grid-template-columns:minmax(0,1fr);padding-top:1.7rem;gap:.9rem}.mots .actions{margin-top:1rem}
+ .scene h1{font-size:clamp(2.1rem,9.6vw,3.2rem)}
+ .mots p{font-size:1.1rem}.mots .actions{display:flex;flex-flow:row wrap;gap:.6rem}.mots .btn{padding-inline:clamp(.6rem,3.2vw,1.5rem);flex:0 1 auto;width:auto}
+ .feuille .direct{position:static;transform:none;border-radius:1.5rem 1.5rem 0 0;box-shadow:none;padding-top:1.8rem}
+ .feuille>.sombre:first-of-type{border-radius:0;padding-top:3rem}
+ .peindre .brut{background-image:url(assets/mur-tel-900-brut.webp)}
+ .carrousel .cartes{padding-inline:calc(50vw - var(--carte)/2)}
+}
+/* très grand texte : le mur grandit avec lui, le décor reste dessous, sans peinture */
+@media(max-width:20em){.mur{min-height:0}.mots{padding-bottom:92vw}.peint{top:auto;height:125vw;-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}.peindre .brut{display:none}.scene{position:relative;top:0}.carrousel .cartes{--carte:88vw}.carrousel .cartes li{min-height:0}.carrousel h3,.carrousel .btn{hyphens:auto}.carrousel h3{font-size:1.2rem!important}.carrousel .appel{padding-inline:1rem}.carrousel .appel .btn{padding-inline:.6rem}}
+@media(prefers-reduced-motion:reduce){.scene{position:relative;top:0}.carrousel .cartes{scroll-behavior:auto}}
+
+/* ---------- bords peints à la brosse, entre les sections */
+.valeurs,body>footer{position:relative;z-index:1}
+.valeurs::before,.valeurs::after,body>footer::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(1.1rem,2.4vw,1.9rem);background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 32' preserveAspectRatio='none'%3E%3Cpath d='M0 32V20.4L9 21.3L18 20.8L27 21.0L36 20.0L45 18.7L54 18.5L63 17.5L72 17.7L81 18.6L90 18.6L99 19.6L108 19.8L117 19.2L126 19.6L135 18.9L144 18.8L153 19.5L162 19.2L171 19.8L180 19.8L189 18.5L198 17.9L207 16.1L216 14.4L225 13.9L234 12.7L243 12.8L252 13.3L261 12.8L270 13.4L279 13.1L288 12.5L297 13.1L306 13.0L315 13.8L324 15.4L333 15.9L342 17.2L351 17.6L360 16.9L369 17.0L378 15.9L387 15.4L396 15.9L405 15.6L414 16.5L423 17.2L432 16.9L441 17.5L450 17.2L459 17.0L468 18.0L477 18.3L486 19.7L495 21.3L504 21.8L513 22.8L522 22.7L531 21.7L540 21.5L549 20.2L558 19.7L567 19.8L576 19.0L585 19.0L594 18.5L603 17.0L612 16.5L621 15.2L630 14.4L639 14.9L648 14.7L657 15.7L666 16.7L675 16.5L684 17.0L693 16.4L702 15.4L711 15.4L720 14.6L729 14.7L738 15.1L747 14.5L756 14.7L765 14.0L774 12.8L783 12.6L792 11.8L801 11.9L810 13.2L819 13.8L828 15.6L837 16.8L846 17.1L855 18.2L864 18.2L873 18.3L882 19.3L891 19.4L900 20.4V32ZM87 16.6q33 -1.2 83 -0.9q-42 1.9 -83 0.0ZM725 6.5q42 -1.7 106 -0.6q-53 2.8 -106 0.0ZM216 10.5q50 -0.9 125 -0.6q-63 1.5 -125 0.0ZM594 10.6q72 -1.7 180 -0.6q-90 2.8 -180 0.0ZM505 13.2q37 -1.7 93 0.8q-47 2.6 -93 0.0ZM507 16.8q25 -1.6 62 -0.6q-31 2.5 -62 0.0ZM73 12.5q47 -1.9 116 0.1q-58 3.1 -116 0.0ZM731 5.8q37 -1.4 92 0.7q-46 2.3 -92 0.0ZM323 11.0q48 -1.5 121 -0.7q-61 2.4 -121 0.0ZM653 13.2q37 -0.8 93 0.3q-46 1.2 -93 0.0ZM433 14.4q36 -1.3 89 1.0q-45 2.1 -89 0.0ZM340 10.3q31 -1.0 77 -0.4q-39 1.5 -77 0.0ZM596 9.7q40 -1.1 100 0.8q-50 1.8 -100 0.0ZM55 12.4q26 -1.0 64 0.2q-32 1.6 -64 0.0ZM272 9.0q33 -0.9 83 -0.9q-42 1.5 -83 0.0ZM671 8.6q59 -1.9 148 0.9q-74 3.1 -148 0.0ZM247 7.2q21 -2.0 53 -0.2q-26 3.1 -53 0.0Z'/%3E%3C/svg%3E") 0 0/72rem 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 32' preserveAspectRatio='none'%3E%3Cpath d='M0 32V20.4L9 21.3L18 20.8L27 21.0L36 20.0L45 18.7L54 18.5L63 17.5L72 17.7L81 18.6L90 18.6L99 19.6L108 19.8L117 19.2L126 19.6L135 18.9L144 18.8L153 19.5L162 19.2L171 19.8L180 19.8L189 18.5L198 17.9L207 16.1L216 14.4L225 13.9L234 12.7L243 12.8L252 13.3L261 12.8L270 13.4L279 13.1L288 12.5L297 13.1L306 13.0L315 13.8L324 15.4L333 15.9L342 17.2L351 17.6L360 16.9L369 17.0L378 15.9L387 15.4L396 15.9L405 15.6L414 16.5L423 17.2L432 16.9L441 17.5L450 17.2L459 17.0L468 18.0L477 18.3L486 19.7L495 21.3L504 21.8L513 22.8L522 22.7L531 21.7L540 21.5L549 20.2L558 19.7L567 19.8L576 19.0L585 19.0L594 18.5L603 17.0L612 16.5L621 15.2L630 14.4L639 14.9L648 14.7L657 15.7L666 16.7L675 16.5L684 17.0L693 16.4L702 15.4L711 15.4L720 14.6L729 14.7L738 15.1L747 14.5L756 14.7L765 14.0L774 12.8L783 12.6L792 11.8L801 11.9L810 13.2L819 13.8L828 15.6L837 16.8L846 17.1L855 18.2L864 18.2L873 18.3L882 19.3L891 19.4L900 20.4V32ZM87 16.6q33 -1.2 83 -0.9q-42 1.9 -83 0.0ZM725 6.5q42 -1.7 106 -0.6q-53 2.8 -106 0.0ZM216 10.5q50 -0.9 125 -0.6q-63 1.5 -125 0.0ZM594 10.6q72 -1.7 180 -0.6q-90 2.8 -180 0.0ZM505 13.2q37 -1.7 93 0.8q-47 2.6 -93 0.0ZM507 16.8q25 -1.6 62 -0.6q-31 2.5 -62 0.0ZM73 12.5q47 -1.9 116 0.1q-58 3.1 -116 0.0ZM731 5.8q37 -1.4 92 0.7q-46 2.3 -92 0.0ZM323 11.0q48 -1.5 121 -0.7q-61 2.4 -121 0.0ZM653 13.2q37 -0.8 93 0.3q-46 1.2 -93 0.0ZM433 14.4q36 -1.3 89 1.0q-45 2.1 -89 0.0ZM340 10.3q31 -1.0 77 -0.4q-39 1.5 -77 0.0ZM596 9.7q40 -1.1 100 0.8q-50 1.8 -100 0.0ZM55 12.4q26 -1.0 64 0.2q-32 1.6 -64 0.0ZM272 9.0q33 -0.9 83 -0.9q-42 1.5 -83 0.0ZM671 8.6q59 -1.9 148 0.9q-74 3.1 -148 0.0ZM247 7.2q21 -2.0 53 -0.2q-26 3.1 -53 0.0Z'/%3E%3C/svg%3E") 0 0/72rem 100%;pointer-events:none}
+.valeurs::after{bottom:auto;top:calc(100% - 1px);transform:scale(-1)}
+
+/* ---------- mêmes arrondis partout */
+.btn,.tiroir summary,input:not([type=checkbox],[type=radio],[type=range]),select,textarea,.choix label{border-radius:.65rem}
+.carton,.carte,.avis li,.compare,.ouvre .deux>img,.petits img,.sombre .deux img,.essai,.feuille .direct{border-radius:.9rem}
+.deroule ul,.tiroir nav{border-radius:.9rem}.tiroir nav{overflow:hidden auto}
+.exemple,.compare span{border-radius:2rem}
+
+/* ---------- texte de Thomas : un aplat de peinture derrière la photo, les deux couteaux toujours dans le cadre */
+.recit-thomas::before,.recit-thomas>img{grid-area:1/1}
+.recit-thomas::before{content:"";align-self:stretch;border-radius:.9rem;background:var(--rose);transform:translate(-1.1rem,1.1rem)}
+.recit-thomas>img{position:relative;object-position:12% 42%}
+
+/* ---------- villes en pastilles */
+.villes{display:flex;flex-wrap:wrap;gap:.55rem;font-size:1.02rem}
+.villes li{border:0;padding:.45rem 1.05rem;background:#fff;border-radius:2rem}
+
+/* ---------- avis : grand guillemet peint */
+.avis li{position:relative}
+.avis li::after{content:"”";position:absolute;right:1.2rem;top:.75rem;font-size:5.5rem;font-weight:800;line-height:1;height:2.6rem;overflow:hidden;color:var(--rose);pointer-events:none}
+
+@media(max-width:50em){
+ .ouvre .deux>img{border-radius:0}.feuille .direct{border-radius:1.5rem 1.5rem 0 0}
+ .recit-thomas::before{transform:translate(-.55rem,.55rem)}
+ .avis ul{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:clamp(1.15rem,4.5vw,4rem);scroll-padding-inline:clamp(1.15rem,4.5vw,4rem);gap:.9rem}
+ .avis ul::-webkit-scrollbar{display:none}
+ .avis li{flex:0 0 min(80vw,21rem);scroll-snap-align:start}
+}
+@media(min-width:22em) and (max-width:50em){
+ .valeurs ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.2rem}
+ .valeurs li{grid-template-columns:minmax(0,1fr)}.valeurs .ico{grid-row:auto;width:3.4rem;height:3.4rem;padding:.85rem;margin-bottom:.8rem}
+ .valeurs h3{font-size:1.2rem}.valeurs p{font-size:1rem;line-height:1.45}
+}
+
+/* ---------- réalisations : une carte par chantier. L'image se compare, le panneau de texte ouvre le chantier. */
+.chantiers ul{gap:clamp(1.4rem,2.8vw,2.4rem)}
+.mode-emploi{max-width:38rem;margin-top:1.1rem}
+.chantier{position:relative;display:flex;flex-direction:column;height:100%;border-radius:.9rem;background:var(--sable);transition:box-shadow .35s,translate .35s cubic-bezier(.2,.75,.2,1)}
+.chantier .compare{flex:none;border-radius:.9rem}
+.chantier .fiche{position:relative;flex:1;display:flex;flex-direction:column;padding:1.3rem 1.4rem 1.4rem}
+.chantier h3,.chantier h2{margin:0 0 .25rem;font-size:1.5rem}
+.chantier h3 a,.chantier h2 a{text-decoration:none}.chantier .fiche a::after{content:"";position:absolute;inset:0;border-radius:.9rem}
+.chantier .fiche a:focus-visible{outline:0}.chantier .fiche a:focus-visible::after{outline:3px solid var(--brique);outline-offset:-3px}
+.vers{display:flex;align-items:center;gap:.8rem;margin-top:auto;padding-top:1.2rem;font-weight:700;color:var(--brique)}
+.vers .ico,.rond{flex:none;box-sizing:border-box;width:2.9rem;height:2.9rem;padding:.75rem;border-radius:50%;background:var(--brique);color:#fff;transition:translate .3s cubic-bezier(.2,.75,.2,1),background .2s}
+.rond .ico{display:block;width:100%;height:100%}
+a.compare{display:block}
+@media(hover:hover){
+ .chantier:has(.fiche:hover){translate:0 -.3rem;box-shadow:0 26px 44px -26px rgb(42 16 21/.55)}
+ .chantier .fiche:hover .ico,.suivant:hover .rond{translate:.45rem;background:var(--brique2)}
+ .chantier .fiche:hover h3 a,.suivant:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+}
+/* un seul chantier dans la rubrique : il prend toute la largeur */
+@media(min-width:50.01em){
+ .chantiers li:only-child{grid-column:1/-1}
+ .chantiers li:only-child .chantier{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+ .chantiers li:only-child .fiche{justify-content:center;padding:2rem clamp(1.8rem,4vw,3.6rem)}
+ .chantiers li:only-child h3{font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1.12}.chantiers li:only-child .vers{margin-top:.6rem}
+}
+
+/* ---------- la page d'un chantier */
+[data-range]{display:none!important}
+.un-chantier{padding-block:clamp(1rem,2.4vw,1.8rem) clamp(3.5rem,7vw,6rem)}
+.un-chantier h1{font-size:clamp(2rem,4.4vw,3.8rem);max-width:20ch}.un-chantier h1:focus{outline:0}
+.un-chantier h2{margin:clamp(2.8rem,6vw,5rem) 0 clamp(1.2rem,2.4vw,1.8rem)}
+.retour{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:700;text-decoration:none;margin-bottom:clamp(.6rem,1.6vw,1.2rem)}.retour:hover{color:var(--brique)}
+.retour .ico{transform:scaleX(-1);transition:translate .25s}.retour:hover .ico{translate:-.3rem}
+.un-chantier .exemple{display:inline-block;margin-bottom:.9rem}
+.un-chantier .lieu{margin-top:.8rem;font-weight:700;color:var(--brique)}
+.vedette{margin-top:clamp(1.4rem,3vw,2.4rem)}.vedette .compare{aspect-ratio:3/2;width:100%;max-height:76svh}
+.travaux{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(1.6rem,5vw,4.5rem);margin-top:clamp(2.8rem,6vw,5rem)}.un-chantier .travaux h2{margin:0}
+.travaux .recit{font-size:1.2rem;line-height:1.65;white-space:pre-line}
+.absent{padding-block:clamp(3rem,8vw,6rem)}.absent p{margin:1rem 0 1.6rem}
+.suivant{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;align-items:center;gap:clamp(1rem,3vw,2.4rem);margin-top:clamp(2.8rem,6vw,5rem);padding-right:clamp(1rem,3vw,2.4rem);border-radius:.9rem;background:var(--sable);text-decoration:none}
+.suivant .compare{display:block}.suivant .compare img{pointer-events:none}.suivant .compare span{display:none}
+.suivant .texte{display:grid;gap:.2rem;padding-block:1rem}.suivant b{font-size:clamp(1.2rem,2.4vw,1.8rem);line-height:1.15;overflow-wrap:anywhere}
+
+/* l'image de la carte s'agrandit jusqu'à sa place, le reste se fond */
+::view-transition-group(chantier){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.05,.1,1);overflow:hidden;border-radius:.9rem;z-index:2}
+::view-transition-image-pair(chantier){height:100%}
+::view-transition-old(chantier),::view-transition-new(chantier){width:100%;height:100%;object-fit:cover}
+.anime .galerie .ap{translate:0 2.2rem}.anime .galerie .ap.vu{translate:0}
+.anime .galerie .ap:not(.vu) img{scale:1.16}.anime .galerie img{transition-duration:.9s}
+
+/* galerie : la largeur et la hauteur de chaque photo sont calculées pour remplir les rangées */
+.galerie{display:flex;flex-wrap:wrap;gap:.5rem}
+.galerie button{flex:none;width:calc(50% - .25rem);aspect-ratio:auto;height:11rem;padding:0;border:0;border-radius:.9rem;overflow:hidden;background:var(--sable);cursor:zoom-in}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.galerie button:hover img{scale:1.035}
+
+/* photo en grand */
+dialog.vision{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:rgb(24 8 11/.96);color:#fff;touch-action:pinch-zoom}
+dialog.vision[open]{display:grid;place-items:center}
+.vision::backdrop{background:none}
+.vision>img{max-width:calc(100vw - 11rem);max-height:calc(100dvh - 7rem);width:auto;height:auto;object-fit:contain;border-radius:.65rem;user-select:none}
+.vision button{position:absolute;display:grid;place-items:center;width:3.2rem;height:3.2rem;border:1.5px solid rgb(255 255 255/.6);border-radius:50%;background:rgb(24 8 11/.6);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.vision button:hover{background:#fff;color:var(--brun)}.vision :focus-visible{outline-color:#fff}
+.vision svg{width:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vision .fermer{top:1rem;right:1.2rem}.vision .prec{left:1.2rem;top:calc(50% - 1.6rem)}.vision .suiv{right:1.2rem;top:calc(50% - 1.6rem)}
+.vision .compte{position:absolute;left:0;right:0;bottom:1.1rem;max-width:none;text-align:center;font-weight:700;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.vision[open]{animation:vision .22s ease-out}@keyframes vision{from{opacity:0}}}
+@media(max-width:50em){
+ .travaux{grid-template-columns:minmax(0,1fr)}.travaux .recit{font-size:1.1rem}.vedette .compare{aspect-ratio:4/3}.galerie button{border-radius:.65rem}
+ .suivant{grid-template-columns:minmax(0,7rem) minmax(0,1fr) auto;padding-right:.9rem}.suivant .compare{aspect-ratio:1}.suivant .rond{width:2.6rem;height:2.6rem;padding:.65rem}
+ .vision>img{max-width:100vw;max-height:calc(100dvh - 11rem);border-radius:0}
+ .vision .prec,.vision .suiv{top:auto;bottom:1.2rem}.vision .compte{bottom:2rem}
+}
+@media(max-width:20em){.suivant{grid-template-columns:minmax(0,1fr);padding:.8rem}.suivant .compare{aspect-ratio:4/3}}
+
+/* ==================== La signature du site : la peinture et le rouleau ==================== */
+
+/* ---------- titres d'affiche */
+main h2{font-size:clamp(2.25rem,4.9vw,4.3rem);letter-spacing:-.035em;line-height:1.02}
+.contact h2,.faq h2,.recit-thomas h2,.zone h2{font-size:clamp(2.15rem,4vw,3.5rem)}
+main :is(.carton,.fini,.legal) h2{font-size:1.9rem;letter-spacing:-.025em;line-height:1.1}
+
+/* ---------- engagements : de très grands mots, celui qu'on lit s'allume */
+.valeurs ul{display:block}
+.valeurs li{display:grid;grid-template-columns:auto minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:0 clamp(1.2rem,3vw,2.6rem);padding-block:clamp(1rem,1.9vw,1.6rem);border-top:1px solid rgb(255 255 255/.28)}
+.valeurs li:last-child{border-bottom:1px solid rgb(255 255 255/.28)}
+.valeurs .ico{grid-row:auto;width:clamp(2.9rem,4.6vw,4rem);height:clamp(2.9rem,4.6vw,4rem);padding:clamp(.7rem,1.15vw,1rem);margin:0}
+.valeurs h3{font-size:clamp(2rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.04em;font-weight:800}
+.valeurs p{margin:0;font-size:1.15rem}
+.anime .valeurs li>*{transition:opacity .45s,translate .6s cubic-bezier(.2,.75,.2,1)}
+.anime .valeurs li:not(.vif)>*{opacity:.62}.anime .valeurs li.vif h3{translate:.7rem 0}
+
+/* ---------- les étapes : un rouleau descend et peint la bande */
+.parcours{background:var(--sable)}
+.parcours .deux{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+.parcours .intro-etapes{position:sticky;top:8.5rem}.parcours .intro-etapes p{margin-top:1.3rem;font-size:1.15rem}
+.etapes{--l:6.5rem;position:relative;padding-left:calc(var(--l) + clamp(1.2rem,3vw,2.8rem))}
+.etapes li{position:relative;min-height:13.5rem;padding-top:1.2rem}.etapes li:last-child{min-height:10rem}
+.etapes h3{font-size:clamp(1.5rem,2.5vw,2.1rem);letter-spacing:-.02em;line-height:1.12}.etapes p{margin-top:.6rem;max-width:34ch;font-size:1.1rem}
+.etapes b{position:absolute;z-index:2;top:.75rem;left:calc((var(--l) + clamp(1.2rem,3vw,2.8rem))*-1);width:var(--l);text-align:center;font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.04em;color:#fff;transition:color .3s}
+.anime .etapes li:not(.peinte) b{color:var(--brique)}
+.bande{position:absolute;left:0;top:0;bottom:0;width:var(--l);border-radius:.4rem;background:#fff;overflow:hidden}
+.bande i{position:absolute;inset:0;background:var(--brique);transform-origin:0 0}
+.bande i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgb(255 255 255/.05) 0 2px,transparent 2px 7px,rgb(42 16 21/.09) 7px 8px,transparent 8px 13px)}
+.petit-rouleau{display:none}
+.anime .petit-rouleau{display:block;position:absolute;z-index:3;left:calc(var(--l)*-.02);top:-1.1rem;width:calc(var(--l)*1.08);overflow:visible;filter:drop-shadow(0 8px 8px rgb(20 5 8/.35));will-change:transform;pointer-events:none}
+.anime .bande i{will-change:transform}
+
+/* ---------- prestations : les travaux en grand */
+.sombre:has(dl) .deux{grid-template-columns:minmax(0,1fr);gap:clamp(1.8rem,4vw,3.2rem)}
+.sombre dl>div{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:baseline;gap:.4rem clamp(1.5rem,5vw,4rem);padding:clamp(1.1rem,2.1vw,1.8rem) 0}
+.sombre dt{font-size:clamp(1.55rem,3.5vw,3rem);line-height:1.06;letter-spacing:-.03em;text-wrap:balance}.sombre dd{font-size:1.12rem}
+
+/* ---------- la photo de Thomas se peint sur son aplat */
+.anime .recit-thomas>img.ap{opacity:1;translate:0;clip-path:inset(0 100% 0 0 round .9rem);transition:clip-path 1.15s cubic-bezier(.6,.05,.15,1)}
+.anime .recit-thomas>img.ap.vu{clip-path:inset(0 0 0 0 round .9rem)}
+
+/* ---------- boutons : la peinture les remplit */
+.btn{--plein:var(--brique2);position:relative;overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s,scale .2s}
+.btn.vide{--plein:var(--brun)}.mots .btn.vide,.cartes .appel .btn,.barre-apercu .btn{--plein:var(--rose)}
+.btn::before{content:"";position:absolute;z-index:-1;inset:-3px -1.6rem -3px -3px;background:var(--plein);clip-path:polygon(0 0,calc(100% - .7rem) 0,100% 9%,calc(100% - .9rem) 19%,calc(100% - .2rem) 31%,calc(100% - 1.1rem) 42%,calc(100% - .3rem) 54%,calc(100% - .8rem) 66%,calc(100% - .1rem) 78%,calc(100% - 1rem) 88%,calc(100% - .4rem) 100%,0 100%);transform:translateX(-102%);transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.btn:active{scale:.97}
+@media(hover:hover){
+ .btn:not(:disabled):hover::before{transform:none}
+ .btn:hover{background:var(--brique)}.btn.vide:hover{background:none}
+ .mots .btn:hover{background:var(--brique)}.mots .btn.vide:hover,.cartes .appel .btn:hover,.barre-apercu .btn:hover{background:#fff;color:var(--brun);border-color:#fff}
+}
+@media(hover:none){.btn::before{content:none}}
+
+/* ---------- numéro de téléphone : une coche quand il est complet */
+.champ:has([type=tel]){position:relative}
+.champ .coche{position:absolute;right:.85rem;bottom:.75rem;width:1.7rem;height:1.7rem;padding:.35rem;border-radius:50%;background:var(--brique);color:#fff;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;scale:0;transition:scale .35s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.champ .coche path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .15s}
+.champ.complet-tel .coche{scale:1}.champ.complet-tel .coche path{stroke-dashoffset:0}
+.champ:has([type=tel]) input{padding-right:3.2rem;font-variant-numeric:tabular-nums}
+
+/* ---------- enseigne de bas de page */
+footer>.large>div:first-child .marque{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer .marque+p{margin-top:0}
+.enseigne{width:min(100% - 2*clamp(1.15rem,4.5vw,4rem),77rem);max-width:none;margin:clamp(2.4rem,5vw,4rem) auto 0!important;overflow:hidden;font-size:min(10vw,8.6rem);font-weight:800;line-height:1.02;letter-spacing:-.05em;color:var(--rose);white-space:nowrap}
+.enseigne span{display:inline-block}.enseigne .mot{white-space:nowrap}
+.anime .enseigne .mot span{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.75,.15,1) calc(var(--i)*.028s)}.anime .enseigne.vu .mot span{transform:none}
+
+/* ---------- menu plein écran, sur téléphone et tablette */
+@media(min-width:20.01em) and (max-width:68em){
+ html:has(.tiroir[open]){overflow:hidden}
+ .tiroir nav{position:fixed;inset:5.2rem 0 auto;width:auto;height:calc(100dvh - 5.2rem);max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--brique);color:#fff;overflow:hidden auto;overscroll-behavior:contain}
+ .tiroir nav ul{min-height:100%;display:flex;flex-direction:column;padding-top:.6rem}
+ .tiroir nav a{min-height:0;padding:clamp(.5rem,1.25dvh,.85rem) clamp(1.15rem,4.5vw,4rem);font-size:clamp(1.35rem,3.5dvh,2rem);font-weight:800;line-height:1.12;letter-spacing:-.025em;border:0}
+ .tiroir nav [aria-current]{color:var(--rose)}.tiroir nav :focus-visible{outline-color:#fff;outline-offset:-4px}
+ .tiroir .vite{margin-top:auto;background:var(--brun)}.tiroir nav .vite a{justify-content:center;min-height:4.2rem;font-size:1.1rem;letter-spacing:0}
+ .tiroir .vite a+a{border-left:1px solid rgb(255 255 255/.3)}
+ .anime .tiroir[open] nav{animation:descend .5s cubic-bezier(.25,.75,.15,1)}
+ .anime .tiroir[open] li{animation:monte .5s cubic-bezier(.2,.75,.2,1) calc(.12s + var(--i,0)*.04s) backwards}
+ @keyframes descend{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+ @keyframes monte{from{opacity:0;transform:translateY(1.4rem)}}
+}
+@media(min-width:20.01em) and (max-width:50em){.tiroir nav{inset:4.2rem 0 auto;height:calc(100dvh - 4.2rem)}}
+
+@media(max-width:50em){
+ .valeurs ul{display:block}.valeurs li{grid-template-columns:auto minmax(0,1fr);gap:.35rem 1rem;padding-block:1.15rem}.valeurs .ico{width:2.9rem;height:2.9rem;padding:.7rem;margin:0;grid-row:auto}.valeurs h3{font-size:clamp(1.9rem,10.2vw,3.6rem)}.valeurs p{grid-column:1/-1;font-size:1.08rem}
+ .anime .valeurs li.vif h3{translate:.3rem 0}
+ .parcours .deux{grid-template-columns:minmax(0,1fr)}.parcours .intro-etapes{position:static}
+ .etapes{--l:4.2rem}.etapes b{font-size:2.5rem;top:.9rem}.etapes li{min-height:11.5rem;padding-top:1rem}.etapes li:last-child{min-height:9rem}
+ .sombre dl>div{grid-template-columns:minmax(0,1fr)}
+ .enseigne{white-space:normal;font-size:17.4vw;line-height:.94;padding-bottom:.08em}
+}
+@media(max-width:20em){main h2,.contact h2,.faq h2,.recit-thomas h2,.zone h2{font-size:1.7rem}.valeurs h3{font-size:1.6rem}.valeurs li{grid-template-columns:minmax(0,1fr)}.etapes{--l:2.8rem;padding-left:3.6rem}.etapes b{font-size:1.6rem;left:-3.6rem}.sombre dt{font-size:1.3rem}}
+@media(min-width:20.01em) and (max-width:30em){.tiroir[open] summary{padding-inline:.62rem}}
+@media print{.anime .enseigne .mot span{transform:none}}
