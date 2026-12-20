@@ -191,7 +191,7 @@
   const page = (r, suivant) => {
     const s = el('section', '', 'un-chantier'), g = el('div', '', 'large'), h = el('div', '', 'presente'), n = (r.photos || []).length;
     const retour = lien('', 'realisations.html', 'retour'); retour.innerHTML = FLECHE; retour.append('Toutes les réalisations');
-    if (r.exemple) h.append(el('p', 'Exemple', 'exemple'));
+    if (r.exemple && !/^exemple/i.test(r.titre)) h.append(el('p', 'Exemple', 'exemple'));
     h.append(el('h1', r.titre), el('p', [CATEGORIES[r.categorie], r.ville].filter(Boolean).join(', '), 'lieu'));
     g.append(retour, h);
     if (r.apres) { const v = el('div', '', 'vedette'); v.append(comparateur(r)); v.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); g.append(v); }

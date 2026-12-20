@@ -107,7 +107,7 @@
   });
 
   // ----- 5. Détails au défilement
-  $$('main h2').filter(h => h.closest('.sombre,.avis,.zone,.faq,.valeurs,.dire,.aussi,.contact:not(.complet)') && !h.closest('.carton')).forEach(h => {
+  $$('main h2').filter(h => h.closest('.sombre,.valeurs,.contact:not(.complet)') && !h.closest('.carton')).forEach(h => {
     h.insertAdjacentHTML('beforeend', '<svg class="coup" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 9.500C18 4.200 41 5.600 63 4.300 98 2.200 139 2.900 176 3.400c14 .2 29 .4 42 2.300-8 .9-15 .8-22 1.300 7 .5 13 .9 19 2.200-12 .7-25 .5-37 1 4 .4 8 .8 11 1.700-39-.3-79 .7-118 2.200-17 .7-36 2.900-52 1.200 5-1 10-1.300 15-1.900-11 .2-22 .6-32-.7Z"/></svg>');
   });
   if (!anime || !('IntersectionObserver' in window)) return;

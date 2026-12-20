@@ -195,15 +195,13 @@ main h2{font-size:clamp(2.25rem,4.9vw,4.3rem);letter-spacing:-.035em;line-height
 .contact h2,.faq h2,.recit-thomas h2,.zone h2{font-size:clamp(2.15rem,4vw,3.5rem)}
 main :is(.carton,.fini,.legal) h2{font-size:1.9rem;letter-spacing:-.025em;line-height:1.1}
 
-/* ---------- engagements : de très grands mots, celui qu'on lit s'allume */
+/* ---------- engagements : une ligne par mot, lisible d'un coup */
 .valeurs ul{display:block}
-.valeurs li{display:grid;grid-template-columns:auto minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:0 clamp(1.2rem,3vw,2.6rem);padding-block:clamp(1rem,1.9vw,1.6rem);border-top:1px solid rgb(255 255 255/.28)}
+.valeurs li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:0 clamp(1rem,2vw,1.6rem);padding-block:clamp(.7rem,1.05vw,.95rem);border-top:1px solid rgb(255 255 255/.28)}
 .valeurs li:last-child{border-bottom:1px solid rgb(255 255 255/.28)}
-.valeurs .ico{grid-row:auto;width:clamp(2.9rem,4.6vw,4rem);height:clamp(2.9rem,4.6vw,4rem);padding:clamp(.7rem,1.15vw,1rem);margin:0}
-.valeurs h3{font-size:clamp(2rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.04em;font-weight:800}
+.valeurs .ico{grid-row:auto;width:2.9rem;height:2.9rem;padding:.7rem;margin:0}
+.valeurs h3{font-size:clamp(1.65rem,2.95vw,2.65rem);line-height:1.05;letter-spacing:-.03em;font-weight:800}
 .valeurs p{margin:0;font-size:1.15rem}
-.anime .valeurs li>*{transition:opacity .45s,translate .6s cubic-bezier(.2,.75,.2,1)}
-.anime .valeurs li:not(.vif)>*{opacity:.62}.anime .valeurs li.vif h3{translate:.7rem 0}
 
 /* ---------- les étapes : un rouleau descend et peint la bande */
 .parcours{background:var(--sable)}
@@ -267,8 +265,7 @@ footer>.large>div:first-child .marque{position:absolute;width:1px;height:1px;ove
 }
 
 @media(max-width:50em){
- .valeurs ul{display:block}.valeurs li{grid-template-columns:auto minmax(0,1fr);gap:.35rem 1rem;padding-block:1.15rem}.valeurs .ico{width:2.9rem;height:2.9rem;padding:.7rem;margin:0;grid-row:auto}.valeurs h3{font-size:clamp(1.9rem,10.2vw,3.6rem)}.valeurs p{grid-column:1/-1;font-size:1.08rem}
- .anime .valeurs li.vif h3{translate:.3rem 0}
+ .valeurs ul{display:block}.valeurs li{grid-template-columns:auto minmax(0,1fr);gap:.2rem .9rem;padding-block:.8rem}.valeurs .ico{width:2.9rem;height:2.9rem;padding:.7rem;margin:0;grid-row:auto}.valeurs h3{font-size:1.7rem}.valeurs p{grid-column:1/-1;font-size:1.08rem}
  .parcours .deux{grid-template-columns:minmax(0,1fr)}.parcours .intro-etapes{position:static}
  .etapes{--l:4.2rem}.etapes b{font-size:2.5rem;top:.9rem}.etapes li{min-height:11.5rem;padding-top:1rem}.etapes li:last-child{min-height:9rem}
  .sombre dl>div{grid-template-columns:minmax(0,1fr)}
@@ -294,4 +291,55 @@ header .pret.deplie>:not(summary){opacity:1;pointer-events:auto}
 .anime .deroule.pret.deplie>ul{clip-path:inset(0 -3rem -3rem);transform:none}
 .deroule.pret[open]:not(.deplie) .ico{transform:none}
 @media(min-width:20.01em) and (max-width:26em){.tete>.large{gap:.55rem}.tete .marque{font-size:1.12rem}.tete .marque span{font-size:.85rem}.tiroir.pret summary{padding-inline:.55rem;gap:.35rem}}
+/* ---------- la zone, dès l'arrivée */
+.mots .lieu{font-weight:800;font-size:1.25rem;line-height:1.3;margin-bottom:.35rem}
+@media(max-width:50em){.mots .lieu{font-size:1.15rem}}
+
+/* ---------- accueil : un chantier, avant et après */
+.un-seul{background:var(--sable)}.un-seul .chantier{background:#fff}
+.un-seul .haut{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.2rem 2rem;margin-bottom:clamp(1.4rem,2.6vw,2.2rem)}.un-seul .haut h2{margin:0}
+
+@media(max-width:68em){.un-seul .large{display:flex;flex-direction:column}.un-seul .haut{display:contents}.un-seul .haut h2{margin-bottom:clamp(1.4rem,2.6vw,2.2rem)}.un-seul .haut .btn{order:3;align-self:flex-start;margin-top:1.5rem}}
+
+/* ---------- pages des prestations : une phrase sous le titre */
+.ouvre .accroche{font-size:clamp(1.15rem,1.4vw,1.28rem);line-height:1.5;max-width:34rem}
+
+/* ---------- carte de la zone */
+.carte-zone{margin:0;text-align:center}.carte-zone svg{display:block;width:100%;max-width:38rem;margin-inline:auto;overflow:visible}
+.carte-zone text{font-size:43px;font-weight:600;fill:var(--brun);letter-spacing:-.01em;paint-order:stroke;stroke:#fff;stroke-width:10px;stroke-linejoin:round}
+.carte-zone .fort{font-size:56px;font-weight:800;fill:var(--brique)}
+.carte-zone .dep text{font-size:40px;font-weight:700;fill:#8E5A60;letter-spacing:.04em}
+.carte-zone .rayon{fill:#fff}.carte-zone .bord{fill:none;stroke:var(--brique);stroke-width:5;stroke-dasharray:4 17;stroke-linecap:round}
+.carte-zone .eau{fill:none;stroke:var(--rose);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+.carte-zone .pt{fill:var(--brun);stroke:#fff;stroke-width:5}.carte-zone .centre{fill:var(--brique)}.carte-zone .halo{fill:var(--brique);opacity:.2}
+.carte-zone .km{font-size:40px;font-weight:700;fill:var(--brique);stroke:var(--sable);stroke-width:26px}
+.carte-zone figcaption{margin-top:1.4rem}
+
+/* ---------- formulaires */
+.erreur{font-weight:700;color:#A3180F;margin-top:.3rem;overflow-wrap:anywhere}
+.carton:has(>.fini)>#demande,.rappel:has(~.fini){display:none}
+.voies~.fini{margin-top:2.5rem}
+.en-plus{border-block:1px solid var(--trait)}
+.en-plus summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.4rem;font-weight:700;cursor:pointer;list-style:none}.en-plus summary::-webkit-details-marker{display:none}
+.en-plus summary::after{content:"";flex:none;width:1.1rem;height:1.1rem;background:linear-gradient(var(--brique) 0 0) 50%/100% 2.5px no-repeat,linear-gradient(var(--brique) 0 0) 50%/2.5px 100% no-repeat;transition:rotate .25s}
+.en-plus[open] summary::after{rotate:45deg}.en-plus summary:hover{color:var(--brique)}
+.en-plus>div{display:grid;gap:1.2rem;padding:.4rem 0 1.4rem}
+@media(min-width:50.01em){.complet:is(form)>.en-plus{grid-column:1/-1}.complet:is(form)>.champ:has([type=email]){grid-column:auto}}
+
+/* ---------- prestations sur grand écran : tout est visible, sans glisser */
+@media(min-width:68.75em){
+ .carrousel .cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;overflow:visible;width:min(100% - 2*clamp(1.15rem,4.5vw,4rem),77rem);margin-inline:auto;padding:0}
+ .carrousel .cartes li{min-height:0}.anime .carrousel .cartes li{transform:none;will-change:auto;box-shadow:none}
+ .carrousel .cartes img{aspect-ratio:3/2}.fleches{display:none}
+}
+
+@media(min-width:50.01em) and (max-width:68em){footer>.large:first-child{grid-template-columns:1.2fr 1fr 1.15fr;gap:1.4rem}footer ul a{font-size:.98rem}}
+
+/* ---------- pied de page court sur téléphone : le bloc contact est déjà juste au-dessus */
+@media(min-width:20.01em) and (max-width:50em){
+ footer>.large:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:1.2rem 1.4rem}footer>.large>div:first-child{grid-column:1/-1}
+ footer p+p{margin-top:.4rem}footer ul a{font-size:1rem;line-height:1.25}
+ body:has(main .contact) footer li:has(a[href^="tel:"],a[href*="wa.me"],a[href^="mailto:"]){display:none}
+ footer .note{margin-top:1.2rem}.enseigne{margin-top:1.4rem!important;font-size:10.1vw!important;white-space:nowrap!important}
+}
 @media print{.anime .enseigne .mot span{transform:none}}

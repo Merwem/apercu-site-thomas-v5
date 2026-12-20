@@ -1,4 +1,4 @@
-/* La signature du site : étapes peintes au défilement, engagements, menu, numéro de téléphone, enseigne.
+/* La signature du site : étapes peintes au défilement, menu, numéro de téléphone, enseigne.
    Tout le contenu se lit sans ce fichier. */
 (() => {
   const html = document.documentElement, anime = html.classList.contains('anime');
@@ -72,13 +72,9 @@
 
   if (!anime || !('IntersectionObserver' in window)) return;
 
-  // ----- engagements : celui qui passe au milieu de l'écran s'allume
-  const mots = $$('.valeurs li');
-  if (mots.length) { const o = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('vif', e.isIntersecting)), { rootMargin: '-32% 0px -38% 0px' }); mots.forEach(m => o.observe(m)); }
-
   // ----- photo de Thomas : masquée au départ, elle n'est donc pas visible pour l'observateur ; on surveille son cadre
   const cadre = $('.recit-thomas');
-  if (cadre) { const o = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { $('img', cadre).classList.add('vu'); o.disconnect(); } }, { rootMargin: '0px 0px -22% 0px' }); o.observe(cadre); }
+  if (cadre) { const o = new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) { $('img', cadre).classList.add('vu'); o.disconnect(); } }, { rootMargin: '0px 0px -10% 0px' }); o.observe(cadre); }
 
   // ----- enseigne
   const ens = $('.enseigne');
