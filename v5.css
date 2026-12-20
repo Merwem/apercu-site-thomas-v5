@@ -247,11 +247,29 @@ main :is(.carton,.fini,.legal) h2{font-size:1.9rem;letter-spacing:-.025em;line-h
 .champ.complet-tel .coche{scale:1}.champ.complet-tel .coche path{stroke-dashoffset:0}
 .champ:has([type=tel]) input{padding-right:3.2rem;font-variant-numeric:tabular-nums}
 
-/* ---------- enseigne de bas de page */
-footer>.large>div:first-child .marque{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer .marque+p{margin-top:0}
-.enseigne{width:min(100% - 2*clamp(1.15rem,4.5vw,4rem),77rem);max-width:none;margin:clamp(2.4rem,5vw,4rem) auto 0!important;overflow:hidden;font-size:min(10vw,8.6rem);font-weight:800;line-height:1.02;letter-spacing:-.05em;color:var(--rose);white-space:nowrap}
-.enseigne span{display:inline-block}.enseigne .mot{white-space:nowrap}
-.anime .enseigne .mot span{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.75,.15,1) calc(var(--i)*.028s)}.anime .enseigne.vu .mot span{transform:none}
+/* ---------- bas de page : le contact, les liens, puis le nom peint sur un mur au soleil */
+body>footer{padding-block:clamp(3.2rem,5.4vw,5rem) 0}
+footer>.haut-pied{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.15fr) minmax(0,.7fr)!important;gap:2rem clamp(1.6rem,4vw,4rem)!important}
+footer p+p{margin-top:0}
+.titre-pied{margin:0 0 .7rem;font-weight:700;font-size:1rem;color:var(--rose)}
+.joindre .titre-pied{font-size:1.25rem}
+footer .numero{gap:.9rem;min-height:3.2rem;font-size:clamp(2.1rem,4.3vw,3.9rem);font-weight:800;letter-spacing:-.045em;line-height:1.05;text-decoration:none;white-space:nowrap}
+.numero .ico{width:1.25em;height:1.25em;flex:none;padding:.32em;border-radius:50%;background:var(--brique);stroke-width:2}
+.aussi-joindre{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.aussi-joindre a{min-height:3rem;padding:.5rem 1.15rem;border:1.5px solid rgb(255 255 255/.45);border-radius:.6rem;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+.aussi-joindre .court{display:none}
+.infos-pied{margin-top:1.5rem!important;line-height:1.6}
+.liens ul a{min-height:2.75rem;text-decoration:none;font-size:1.08rem}
+.liens ul a,.bas-pied a{text-underline-offset:.3em;text-decoration-thickness:1.5px}
+@media(hover:hover){.aussi-joindre a:hover{background:#fff;color:var(--brun)}.liens ul a:hover,.numero:hover span{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:2px}}
+.mur-pied{position:relative;overflow:hidden;margin-top:clamp(2.4rem,4.4vw,4rem);border-bottom:clamp(.7rem,1.3vw,1.15rem) solid #F7F1EA;background:#C88A64}
+.mur-pied img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.enseigne{position:relative;width:min(100% - 2*clamp(1.15rem,4.5vw,4rem),77rem);max-width:none;margin:0 auto!important;padding-block:.24em .2em;overflow:hidden;font-size:min(10.4vw,9.05rem);font-weight:800;line-height:1.02;letter-spacing:-.05em;color:var(--brun);white-space:nowrap}
+.enseigne span{display:inline-block}
+.anime .enseigne .mot span{transform:translateY(135%);transition:transform .9s cubic-bezier(.2,.75,.15,1) calc(var(--i)*.028s)}.anime .enseigne.vu .mot span{transform:none}
+.anime .mur-pied .soleil{opacity:0;transition:opacity 1.6s .35s}.anime .mur-pied:has(.vu) .soleil{opacity:1}
+.bas-pied{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem 2rem;align-items:center;padding-block:1rem 1.1rem;font-size:.95rem}
+.bas-pied .marque{font-size:inherit!important}.bas-pied .note{margin:0!important;padding:0!important;border:0!important;text-align:center;font-size:.92rem}
 
 /* ---------- menu plein écran, sur téléphone et tablette */
 @media(min-width:20.01em) and (max-width:68em){
@@ -269,7 +287,6 @@ footer>.large>div:first-child .marque{position:absolute;width:1px;height:1px;ove
  .parcours .deux{grid-template-columns:minmax(0,1fr)}.parcours .intro-etapes{position:static}
  .etapes{--l:4.2rem}.etapes b{font-size:2.5rem;top:.9rem}.etapes li{min-height:11.5rem;padding-top:1rem}.etapes li:last-child{min-height:9rem}
  .sombre dl>div{grid-template-columns:minmax(0,1fr)}
- .enseigne{white-space:normal;font-size:17.4vw;line-height:.94;padding-bottom:.08em}
 }
 @media(max-width:20em){main h2,.contact h2,.faq h2,.recit-thomas h2,.zone h2{font-size:1.7rem}.valeurs h3{font-size:1.6rem}.valeurs li{grid-template-columns:minmax(0,1fr)}.etapes{--l:2.8rem;padding-left:3.6rem}.etapes b{font-size:1.6rem;left:-3.6rem}.sombre dt{font-size:1.3rem}}
 /* ouverture et fermeture : « deplie » est l'état voulu, la transition fait le reste dans les deux sens */
@@ -333,13 +350,19 @@ header .pret.deplie>:not(summary){opacity:1;pointer-events:auto}
  .carrousel .cartes img{aspect-ratio:3/2}.fleches{display:none}
 }
 
-@media(min-width:50.01em) and (max-width:68em){footer>.large:first-child{grid-template-columns:1.2fr 1fr 1.15fr;gap:1.4rem}footer ul a{font-size:.98rem}}
 
-/* ---------- pied de page court sur téléphone : le bloc contact est déjà juste au-dessus */
-@media(min-width:20.01em) and (max-width:50em){
- footer>.large:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:1.2rem 1.4rem}footer>.large>div:first-child{grid-column:1/-1}
- footer p+p{margin-top:.4rem}footer ul a{font-size:1rem;line-height:1.25}
- body:has(main .contact) footer li:has(a[href^="tel:"],a[href*="wa.me"],a[href^="mailto:"]){display:none}
- footer .note{margin-top:1.2rem}.enseigne{margin-top:1.4rem!important;font-size:10.1vw!important;white-space:nowrap!important}
+/* ---------- bas de page sur tablette et téléphone */
+@media(min-width:25.63em){.enseigne{font-size:min(10.65vw,9.05rem)}}
+@media(max-width:68em){.bas-pied{grid-template-columns:minmax(0,1fr) auto}.bas-pied>p:first-child{display:none}.bas-pied .note{text-align:left}}
+@media(max-width:68em){footer>.haut-pied{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}.joindre{grid-column:1/-1}}
+@media(min-width:50.01em) and (max-width:68em){.joindre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(1.6rem,4vw,4rem)}.joindre>*{grid-column:1}.joindre .infos-pied{grid-column:2;grid-row:2/4;margin-top:.5rem!important}}
+@media(max-width:50em){
+ body>footer{padding-top:2.2rem}footer>.haut-pied{gap:1.1rem 1.2rem!important}
+ footer .numero{font-size:clamp(1.5rem,9.2vw,2.9rem);gap:.7rem}
+ .aussi-joindre{display:grid;grid-template-columns:1fr 1fr;margin-top:.7rem;gap:.6rem}.aussi-joindre a{width:auto;justify-content:center;padding-inline:.6rem}.aussi-joindre .court{display:inline}.aussi-joindre .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.infos-pied{margin-top:.9rem!important;line-height:1.5}
+ .liens ul a{font-size:1rem;line-height:1.25}.titre-pied{margin-bottom:.1rem}.joindre .titre-pied{font-size:1.1rem}
+ .mur-pied{margin-top:1.2rem}.enseigne{padding-block:.5em .4em}
+ .bas-pied{grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding-block:.7rem .8rem}.bas-pied>p:first-child{display:none}.bas-pied .note{text-align:left;font-size:.85rem;line-height:1.4}.bas-pied a{font-size:.95rem}
 }
+@media(max-width:20em){.enseigne{font-size:9.4vw}footer>.haut-pied{grid-template-columns:minmax(0,1fr)!important}}
 @media print{.anime .enseigne .mot span{transform:none}}
