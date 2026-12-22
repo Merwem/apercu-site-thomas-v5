@@ -35,7 +35,7 @@
       fini.className = 'fini'; titre.tabIndex = -1; b.type = 'button'; b.className = 'btn vide';
       lignes.forEach((v, k) => { const d = el('div'); d.append(el('dt', k), el('dd', v)); dl.append(d); });
       b.addEventListener('click', () => { fini.remove(); f.hidden = false; f.reset(); aVerifier[0].focus(); });
-      fini.append(titre, el('p', 'Ce site est une ébauche : rien n’a été envoyé. Voici la demande que nous recevrons.'), dl, b);
+      fini.append(titre, el('p', 'Ce site est une ébauche : rien n’a été envoyé. Voici la demande que je recevrai.'), dl, b);
       f.hidden = true; f.after(fini); titre.focus({ preventScroll: true }); titre.scrollIntoView({ block: 'start' });
     });
     f.querySelectorAll('button').forEach(b => { b.disabled = false; });
